@@ -1,0 +1,105 @@
+{
+  "_README": [
+    "SYNTHETIC public fixture: every prompt below was generated from templates for the open-source release (the original set held real prompts and was removed). Labels are a hand-written reading of each template's intent, not classifier output. Scores on this file say nothing about real-world accuracy; the private measurements are described in prose in METRIC-PROVENANCE.md.",
+    "",
+    "V5 stand-in."
+  ],
+  "cases": [
+    {
+      "prompt": "fair point",
+      "route": "none"
+    },
+    {
+      "prompt": "what did we decide about retention?",
+      "route": "none"
+    },
+    {
+      "prompt": "design and build a replay tool for spooled events in engine/replay.py, and then add tests for every edge case",
+      "route": "heavy"
+    },
+    {
+      "prompt": "build a diff viewer for petals in engine/petal_diff.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "rename that confusing helper for retention to something clearer",
+      "route": "plain"
+    },
+    {
+      "prompt": "what does default-deny mean here?",
+      "route": "none"
+    },
+    {
+      "prompt": "nice work",
+      "route": "none"
+    },
+    {
+      "prompt": "update the stale comment that explains the event tailer",
+      "route": "plain"
+    },
+    {
+      "prompt": "design and build a health check for the MCP server in engine/health.py, then rewrite the eval to cover it end to end",
+      "route": "heavy"
+    },
+    {
+      "prompt": "how many judgments are recorded?",
+      "route": "none"
+    },
+    {
+      "prompt": "how long did the last run take?",
+      "route": "none"
+    },
+    {
+      "prompt": "implement a health check for the MCP server in engine/health.py, and then add tests for every edge case",
+      "route": "heavy"
+    },
+    {
+      "prompt": "fix the timeout for semantic search, it should be thirty seconds",
+      "route": "plain"
+    },
+    {
+      "prompt": "build a budget guard for flower runs in engine/budget_guard.py, and then add tests for every edge case",
+      "route": "heavy"
+    },
+    {
+      "prompt": "what time is the standup tomorrow?",
+      "route": "none"
+    },
+    {
+      "prompt": "what is the token cap on the hook?",
+      "route": "none"
+    },
+    {
+      "prompt": "which branch am I on?",
+      "route": "none"
+    },
+    {
+      "prompt": "rename that confusing helper for calendar triggers to something clearer",
+      "route": "plain"
+    },
+    {
+      "prompt": "change the default log level for the setup notes over to info",
+      "route": "plain"
+    },
+    {
+      "prompt": "implement a health check for the MCP server in store/health.py, then wire it into the CLI with docs",
+      "route": "heavy"
+    },
+    {
+      "prompt": "fix the timeout for the status output, it should be thirty seconds",
+      "route": "plain"
+    },
+    {
+      "prompt": "update the stale comment that explains weekly digests",
+      "route": "plain"
+    },
+    {
+      "prompt": "is the server still running?",
+      "route": "none"
+    },
+    {
+      "prompt": "rename that confusing helper for the setup notes to something clearer",
+      "route": "plain"
+    }
+  ]
+}

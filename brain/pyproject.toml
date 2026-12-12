@@ -1,0 +1,50 @@
+[project]
+name = "ambient-brain"
+version = "0.1.0"
+description = "Ambient — local context engine brain (store, index, local model, MCP server, connector pollers)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "sqlite-vec>=0.1.6",
+    "httpx>=0.28",
+    "mcp>=1.2",
+    "fastapi>=0.115",
+    "uvicorn>=0.34",
+    "cryptography>=44",
+    "psutil>=6",       # live available-RAM check for the big-model memory guard
+    "numpy>=2",        # ML model layer (drive/outcome, engine/semantic) — NOT the deterministic paths
+    "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+# Connector pollers (M3) — optional until you wire up calendar OAuth.
+enrich = [
+    "msal>=1.31",
+    "google-auth-oauthlib>=1.2",
+    "google-api-python-client>=2.150",
+    "keyring>=25.5",
+    "apscheduler>=3.11",
+]
+# Whole-DB encryption — built from source against Homebrew sqlcipher
+# (deploy/setup-sqlcipher.sh). Optional; FileVault is the fallback.
+crypto = [
+    "sqlcipher3>=0.6",
+    "keyring>=25.5",
+]
+
+[project.scripts]
+ambient = "ambient.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ambient"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

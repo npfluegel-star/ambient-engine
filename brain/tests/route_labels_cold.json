@@ -1,0 +1,170 @@
+{
+  "_README": [
+    "SYNTHETIC public fixture: every prompt below was generated from templates for the open-source release (the original set held real prompts and was removed). Labels are a hand-written reading of each template's intent, not classifier output. Scores on this file say nothing about real-world accuracy; the private measurements are described in prose in METRIC-PROVENANCE.md.",
+    "",
+    "Cold stand-in.",
+    "DO NOT TUNE the classifier against this file."
+  ],
+  "cases": [
+    {
+      "prompt": "make the error message about the event tailer a bit more specific",
+      "route": "plain"
+    },
+    {
+      "prompt": "how big is the database file?",
+      "route": "none"
+    },
+    {
+      "prompt": "update the stale comment that explains owed replies",
+      "route": "plain"
+    },
+    {
+      "prompt": "implement a diff viewer for petals in store/petal_diff.py, then refactor the callers to use it",
+      "route": "heavy"
+    },
+    {
+      "prompt": "design and build a replay tool for spooled events in store/replay.py, then wire it into the CLI with docs",
+      "route": "heavy"
+    },
+    {
+      "prompt": "now the docs",
+      "route": "plain"
+    },
+    {
+      "prompt": "implement a diff viewer for petals in engine/petal_diff.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "how does the scout pick ideas?",
+      "route": "none"
+    },
+    {
+      "prompt": "is ollama up?",
+      "route": "none"
+    },
+    {
+      "prompt": "update the stale comment that explains the config loader",
+      "route": "plain"
+    },
+    {
+      "prompt": "fix the small typo in the header of the the setup notes section",
+      "route": "plain"
+    },
+    {
+      "prompt": "fix the small typo in the header of the retention section",
+      "route": "plain"
+    },
+    {
+      "prompt": "update the stale comment that explains the build",
+      "route": "plain"
+    },
+    {
+      "prompt": "rename that confusing helper for people tracking to something clearer",
+      "route": "plain"
+    },
+    {
+      "prompt": "where do the logs go?",
+      "route": "none"
+    },
+    {
+      "prompt": "implement a caching layer for the fetch client in engine/cache.py, and then add tests for every edge case",
+      "route": "heavy"
+    },
+    {
+      "prompt": "is the spool encrypted?",
+      "route": "none"
+    },
+    {
+      "prompt": "is this the latest version?",
+      "route": "none"
+    },
+    {
+      "prompt": "perfect",
+      "route": "none"
+    },
+    {
+      "prompt": "rename that confusing helper for the status output to something clearer",
+      "route": "plain"
+    },
+    {
+      "prompt": "implement a replay tool for spooled events in engine/replay.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "how many catches fired today?",
+      "route": "none"
+    },
+    {
+      "prompt": "change the default log level for the remote server over to info",
+      "route": "plain"
+    },
+    {
+      "prompt": "ok",
+      "route": "none"
+    },
+    {
+      "prompt": "fix the timeout for the database, it should be thirty seconds",
+      "route": "plain"
+    },
+    {
+      "prompt": "interesting, didn't know that",
+      "route": "none"
+    },
+    {
+      "prompt": "design and build a migration path for the schema in engine/migrate.py, and then add tests for every edge case",
+      "route": "heavy"
+    },
+    {
+      "prompt": "is the wall fail-closed?",
+      "route": "none"
+    },
+    {
+      "prompt": "design and build a migration path for the schema in store/migrate.py, then refactor the callers to use it",
+      "route": "heavy"
+    },
+    {
+      "prompt": "change the default log level for calendar triggers over to info",
+      "route": "plain"
+    },
+    {
+      "prompt": "fix the timeout for owed replies, it should be thirty seconds",
+      "route": "plain"
+    },
+    {
+      "prompt": "make the error message about semantic search a bit more specific",
+      "route": "plain"
+    },
+    {
+      "prompt": "design and build a backfill job for old episodes in store/backfill.py, then wire it into the CLI with docs",
+      "route": "heavy"
+    },
+    {
+      "prompt": "do the rest",
+      "route": "plain"
+    },
+    {
+      "prompt": "implement a health check for the MCP server in engine/health.py, then rewrite the eval to cover it end to end",
+      "route": "heavy"
+    },
+    {
+      "prompt": "fix the small typo in the header of the categories section",
+      "route": "plain"
+    },
+    {
+      "prompt": "fix the timeout for the remote server, it should be thirty seconds",
+      "route": "plain"
+    },
+    {
+      "prompt": "ok send it",
+      "route": "plain"
+    },
+    {
+      "prompt": "build a health check for the MCP server in store/health.py, then wire it into the CLI with docs",
+      "route": "heavy"
+    },
+    {
+      "prompt": "fix the timeout for the config loader, it should be thirty seconds",
+      "route": "plain"
+    }
+  ]
+}

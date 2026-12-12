@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# brain/x — run python / ambient / pytest in the sqlcipher-enabled venv WITHOUT the
+# `source deploy/setup-sqlcipher.sh` dance. The friction-observer's #1 catch (source→source, 34× in one
+# session): re-sourcing the setup on every command. sqlcipher3 is already installed, so the dance was
+# unnecessary; the only case it was needed is when a stray `uv sync` prunes sqlcipher3 — so self-heal that.
+#
+# Usage:  ./x -m pytest -q        ./x -m ambient friction-scan        ./x -c "from ambient.store import db"
+set -e
+cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if ! .venv/bin/python -c "import sqlcipher3" 2>/dev/null; then
+    bash deploy/setup-sqlcipher.sh >/dev/null 2>&1 || true    # sqlcipher was pruned — restore it once
+fi
+exec .venv/bin/python "$@"

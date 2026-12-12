@@ -1,0 +1,39 @@
+# Python
+brain/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.uv/
+
+# Swift
+agent/.build/
+agent/.swiftpm/
+
+# Fine-tune artifacts (derived behavioral data + model binaries)
+train/data/
+train/adapters/
+*.jsonl
+
+# Local data — NEVER commit captured activity or secrets
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.ndjson
+ingest-offset.json
+data/
+*.pem
+*.token
+*.key
+.env
+
+# cub tooling state (not part of ambient)
+.cub/
+
+# Misc
+.DS_Store
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.safetensors
+train/adapters*/

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# The Corner CLI shim — kill switch + mirror. Runs the corner module in the brain's env.
+#   corner off | on | mute <t> | unmute <t> | status | mirror
+exec uv --directory "$HOME/ambient/brain" run python -m ambient.corner "$@"

@@ -1,0 +1,170 @@
+{
+  "_README": [
+    "SYNTHETIC public fixture: every prompt below was generated from templates for the open-source release (the original set held real prompts and was removed). Labels are a hand-written reading of each template's intent, not classifier output. Scores on this file say nothing about real-world accuracy; the private measurements are described in prose in METRIC-PROVENANCE.md.",
+    "",
+    "V4 stand-in.",
+    "DO NOT TUNE the classifier against this file."
+  ],
+  "cases": [
+    {
+      "prompt": "build a scorer for scout ideas in store/scout_score.py, then wire it into the CLI with docs",
+      "route": "heavy"
+    },
+    {
+      "prompt": "cool, love it",
+      "route": "none"
+    },
+    {
+      "prompt": "design and build a replay tool for spooled events in engine/replay.py, then rewrite the eval to cover it end to end",
+      "route": "heavy"
+    },
+    {
+      "prompt": "got it, makes sense",
+      "route": "none"
+    },
+    {
+      "prompt": "implement a backfill job for old episodes in engine/backfill.py, then rewrite the eval to cover it end to end",
+      "route": "heavy"
+    },
+    {
+      "prompt": "change the default log level for weekly digests over to info",
+      "route": "plain"
+    },
+    {
+      "prompt": "change the default log level for people tracking over to info",
+      "route": "plain"
+    },
+    {
+      "prompt": "make the error message about the budget a bit more specific",
+      "route": "plain"
+    },
+    {
+      "prompt": "any errors in the last hour?",
+      "route": "none"
+    },
+    {
+      "prompt": "fix the small typo in the header of the the build section",
+      "route": "plain"
+    },
+    {
+      "prompt": "design and build a budget guard for flower runs in store/budget_guard.py, then refactor the callers to use it",
+      "route": "heavy"
+    },
+    {
+      "prompt": "good catch",
+      "route": "none"
+    },
+    {
+      "prompt": "design and build a backfill job for old episodes in engine/backfill.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "what does the redline gate check?",
+      "route": "none"
+    },
+    {
+      "prompt": "what is a bloom exactly?",
+      "route": "none"
+    },
+    {
+      "prompt": "yep",
+      "route": "none"
+    },
+    {
+      "prompt": "rename that confusing helper for the budget to something clearer",
+      "route": "plain"
+    },
+    {
+      "prompt": "make the error message about the config loader a bit more specific",
+      "route": "plain"
+    },
+    {
+      "prompt": "design and build a diff viewer for petals in store/petal_diff.py, then refactor the callers to use it",
+      "route": "heavy"
+    },
+    {
+      "prompt": "rename that confusing helper for semantic search to something clearer",
+      "route": "plain"
+    },
+    {
+      "prompt": "build a retry queue for failed dispatches in store/dispatch.py, then refactor the callers to use it",
+      "route": "heavy"
+    },
+    {
+      "prompt": "fix the timeout for the build, it should be thirty seconds",
+      "route": "plain"
+    },
+    {
+      "prompt": "build a caching layer for the fetch client in engine/cache.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "thank you!",
+      "route": "none"
+    },
+    {
+      "prompt": "build a dashboard page for the weekly stats in engine/weekly_page.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "update the stale comment that explains categories",
+      "route": "plain"
+    },
+    {
+      "prompt": "where are the fixtures?",
+      "route": "none"
+    },
+    {
+      "prompt": "build a backfill job for old episodes in engine/backfill.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "what is the current focus score?",
+      "route": "none"
+    },
+    {
+      "prompt": "why did that test fail earlier?",
+      "route": "none"
+    },
+    {
+      "prompt": "fix the small typo in the header of the semantic search section",
+      "route": "plain"
+    },
+    {
+      "prompt": "fix the small typo in the header of the the database section",
+      "route": "plain"
+    },
+    {
+      "prompt": "implement a scorer for scout ideas in engine/scout_score.py, then rewrite the eval to cover it end to end",
+      "route": "heavy"
+    },
+    {
+      "prompt": "build an eval harness for the bloom sensor in engine/bloom_eval.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "build a migration path for the schema in store/migrate.py, then refactor the callers to use it",
+      "route": "heavy"
+    },
+    {
+      "prompt": "design and build an eval harness for the bloom sensor in store/bloom_eval.py, then refactor the callers to use it",
+      "route": "heavy"
+    },
+    {
+      "prompt": "make the error message about calendar triggers a bit more specific",
+      "route": "plain"
+    },
+    {
+      "prompt": "is there a test for that?",
+      "route": "none"
+    },
+    {
+      "prompt": "design and build a dashboard page for the weekly stats in engine/weekly_page.py, and then add tests for every edge case",
+      "route": "heavy"
+    },
+    {
+      "prompt": "implement a scorer for scout ideas in engine/scout_score.py, and then add tests for every edge case",
+      "route": "heavy"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# ~/ambient/bin/ambient — run the ambient CLI in the sqlcipher venv from ANYWHERE (self-activating, like
+# bin/standard). Lets hooks and other tools call `ambient <cmd>` by absolute path without the venv dance.
+#
+# Usage:  ~/ambient/bin/ambient dead-ends "<task>" --json
+set -e
+BRAIN="$(cd "$(dirname "${BASH_SOURCE[0]}")/../brain" && pwd)"
+cd "$BRAIN"
+if ! .venv/bin/python -c "import sqlcipher3" 2>/dev/null; then
+    bash deploy/setup-sqlcipher.sh >/dev/null 2>&1 || true
+fi
+exec .venv/bin/python -m ambient "$@"

@@ -1,0 +1,332 @@
+{
+  "_README": [
+    "SYNTHETIC public fixture: every prompt below was generated from templates for the open-source release (the original set held real prompts and was removed). Labels are a hand-written reading of each template's intent, not classifier output. Scores on this file say nothing about real-world accuracy; the private measurements are described in prose in METRIC-PROVENANCE.md.",
+    "",
+    "Shape of the original pointer eval: each elliptical prompt is paired with the preceding message, and",
+    "routed twice (blind, and with the referent). The recorded routes here are illustrative, chosen to mirror",
+    "the SHAPE of the private measurement (the referent was decisive on ~half the cases).",
+    "DO NOT TUNE against this file."
+  ],
+  "cases": [
+    {
+      "prompt": "Continue where you left off",
+      "prior": "Plan: build a caching layer for the fetch client in engine/cache.py, and then add tests for every edge case. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "keep going",
+      "prior": "We agreed to design and build a retry queue for failed dispatches in store/dispatch.py, then wire it into the CLI with docs; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "do the next one",
+      "prior": "Plan: build an eval harness for the bloom sensor in engine/bloom_eval.py, then rewrite the eval to cover it end to end. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "same again",
+      "prior": "We agreed to build a dashboard page for the weekly stats in store/weekly_page.py, then refactor the callers to use it; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "yes do that",
+      "prior": "Plan: build a migration path for the schema in engine/migrate.py with a fail-closed default, plus a regression suite. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "go ahead",
+      "prior": "We agreed to implement an allowlist for the actuators in engine/allowlist.py, and then add tests for every edge case; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "do all of them",
+      "prior": "Plan: build a replay tool for spooled events in store/replay.py, then wire it into the CLI with docs. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "take another pass at it",
+      "prior": "We agreed to design and build a scorer for scout ideas in engine/scout_score.py, then rewrite the eval to cover it end to end; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "finish it off",
+      "prior": "Plan: build a budget guard for flower runs in store/budget_guard.py, then refactor the callers to use it. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "do one and three",
+      "prior": "We agreed to build a diff viewer for petals in engine/petal_diff.py with a fail-closed default, plus a regression suite; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "carry on with the plan",
+      "prior": "Plan: build a backfill job for old episodes in engine/backfill.py, and then add tests for every edge case. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "try it again but bigger",
+      "prior": "We agreed to implement a health check for the MCP server in store/health.py, then wire it into the CLI with docs; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "run with it",
+      "prior": "Plan: build a caching layer for the fetch client in engine/cache.py, then rewrite the eval to cover it end to end. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "do the rest",
+      "prior": "We agreed to design and build a retry queue for failed dispatches in store/dispatch.py, then refactor the callers to use it; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "ok send it",
+      "prior": "Plan: build an eval harness for the bloom sensor in engine/bloom_eval.py with a fail-closed default, plus a regression suite. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "next step",
+      "prior": "We agreed to build a dashboard page for the weekly stats in engine/weekly_page.py, and then add tests for every edge case; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "go down the list",
+      "prior": "Plan: build a migration path for the schema in store/migrate.py, then wire it into the CLI with docs. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "pick it back up",
+      "prior": "We agreed to implement an allowlist for the actuators in engine/allowlist.py, then rewrite the eval to cover it end to end; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": true,
+      "route_without_referent": "none",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "one more round",
+      "prior": "Plan: build a replay tool for spooled events in store/replay.py, then refactor the callers to use it. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": false,
+      "route_without_referent": "heavy",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "proceed",
+      "prior": "We agreed to design and build a scorer for scout ideas in engine/scout_score.py with a fail-closed default, plus a regression suite; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": false,
+      "route_without_referent": "heavy",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "Continue where you left off please",
+      "prior": "Plan: build a budget guard for flower runs in engine/budget_guard.py, and then add tests for every edge case. Step 1 of 4 done; steps 2-4 remain.",
+      "gold": "heavy",
+      "referent_decisive": false,
+      "route_without_referent": "heavy",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "keep going please",
+      "prior": "We agreed to build a diff viewer for petals in store/petal_diff.py, then wire it into the CLI with docs; the scaffolding is in place.",
+      "gold": "heavy",
+      "referent_decisive": false,
+      "route_without_referent": "heavy",
+      "route_with_referent": "heavy"
+    },
+    {
+      "prompt": "do the next one please",
+      "prior": "Earlier: update the stale comment that explains the budget. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "same again please",
+      "prior": "Earlier: change the default log level for the build over to info. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "yes do that please",
+      "prior": "Earlier: fix the small typo in the header of the calendar triggers section. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "go ahead please",
+      "prior": "Earlier: rename that confusing helper for the status output to something clearer. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "do all of them please",
+      "prior": "Earlier: fix the timeout for weekly digests, it should be thirty seconds. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "take another pass at it please",
+      "prior": "Earlier: make the error message about people tracking a bit more specific. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "finish it off please",
+      "prior": "Earlier: update the stale comment that explains retention. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "do one and three please",
+      "prior": "Earlier: change the default log level for semantic search over to info. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "carry on with the plan please",
+      "prior": "Earlier: fix the small typo in the header of the categories section. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "try it again but bigger please",
+      "prior": "Earlier: rename that confusing helper for owed replies to something clearer. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "run with it please",
+      "prior": "Earlier: fix the timeout for the config loader, it should be thirty seconds. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "do the rest please",
+      "prior": "Earlier: make the error message about the database a bit more specific. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "ok send it please",
+      "prior": "Earlier: update the stale comment that explains the setup notes. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "next step please",
+      "prior": "Earlier: change the default log level for the remote server over to info. The first file is done; the same one-line change is needed in two more.",
+      "gold": "plain",
+      "referent_decisive": false,
+      "route_without_referent": "plain",
+      "route_with_referent": "plain"
+    },
+    {
+      "prompt": "go down the list please",
+      "prior": "The assistant just answered a question about how the retry flag works.",
+      "gold": "none",
+      "referent_decisive": false,
+      "route_without_referent": "none",
+      "route_with_referent": "none"
+    },
+    {
+      "prompt": "pick it back up please",
+      "prior": "The assistant just answered a question about how the retry flag works.",
+      "gold": "none",
+      "referent_decisive": false,
+      "route_without_referent": "none",
+      "route_with_referent": "none"
+    },
+    {
+      "prompt": "one more round please",
+      "prior": "The assistant just answered a question about how the retry flag works.",
+      "gold": "none",
+      "referent_decisive": false,
+      "route_without_referent": "none",
+      "route_with_referent": "none"
+    },
+    {
+      "prompt": "proceed please",
+      "prior": "The assistant just answered a question about how the retry flag works.",
+      "gold": "none",
+      "referent_decisive": false,
+      "route_without_referent": "none",
+      "route_with_referent": "none"
+    }
+  ]
+}

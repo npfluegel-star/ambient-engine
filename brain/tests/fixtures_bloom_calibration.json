@@ -1,0 +1,162 @@
+[
+ {
+  "ask": "ok",
+  "label": "none"
+ },
+ {
+  "ask": "its open now",
+  "label": "none"
+ },
+ {
+  "ask": "thanks that worked",
+  "label": "none"
+ },
+ {
+  "ask": "what does this flag do?",
+  "label": "none"
+ },
+ {
+  "ask": "is the server up?",
+  "label": "none"
+ },
+ {
+  "ask": "go ahead and restart it",
+  "label": "none"
+ },
+ {
+  "ask": "where are the logs?",
+  "label": "none"
+ },
+ {
+  "ask": "sounds good",
+  "label": "none"
+ },
+ {
+  "ask": "how many tests pass?",
+  "label": "none"
+ },
+ {
+  "ask": "why did it fail?",
+  "label": "none"
+ },
+ {
+  "ask": "looks great",
+  "label": "none"
+ },
+ {
+  "ask": "which branch is this?",
+  "label": "none"
+ },
+ {
+  "ask": "cool",
+  "label": "none"
+ },
+ {
+  "ask": "nice",
+  "label": "none"
+ },
+ {
+  "ask": "add a short docstring to the main function in semantic search",
+  "label": "bud"
+ },
+ {
+  "ask": "fix the typo in the header of the remote server",
+  "label": "bud"
+ },
+ {
+  "ask": "fix the typo in the header of redaction",
+  "label": "bud"
+ },
+ {
+  "ask": "fix the typo in the header of calendar triggers",
+  "label": "bud"
+ },
+ {
+  "ask": "fix the typo in the header of categories",
+  "label": "bud"
+ },
+ {
+  "ask": "add a short docstring to the main function in the build",
+  "label": "bud"
+ },
+ {
+  "ask": "add a short docstring to the main function in weekly digests",
+  "label": "bud"
+ },
+ {
+  "ask": "write a quick comment explaining the budget",
+  "label": "bud"
+ },
+ {
+  "ask": "write a quick comment explaining redaction",
+  "label": "bud"
+ },
+ {
+  "ask": "fix the small off-by-one bug inside redaction",
+  "label": "bud"
+ },
+ {
+  "ask": "fix the small off-by-one bug inside the event tailer",
+  "label": "bud"
+ },
+ {
+  "ask": "add a short docstring to the main function in calendar triggers",
+  "label": "bud"
+ },
+ {
+  "ask": "write a quick comment explaining the build",
+  "label": "bud"
+ },
+ {
+  "ask": "design and build an allowlist for the actuators in store/allowlist.py, then wire it into the CLI with docs",
+  "label": "full"
+ },
+ {
+  "ask": "implement a health check for the MCP server in store/health.py, then refactor the callers to use it",
+  "label": "full"
+ },
+ {
+  "ask": "build a retry queue for failed dispatches in engine/dispatch.py, then rewrite the eval to cover it end to end",
+  "label": "full"
+ },
+ {
+  "ask": "design and build a scorer for scout ideas in engine/scout_score.py with a fail-closed default, plus a regression suite",
+  "label": "full"
+ },
+ {
+  "ask": "build a retry queue for failed dispatches in engine/dispatch.py, and then add tests for every edge case",
+  "label": "full"
+ },
+ {
+  "ask": "build a backfill job for old episodes in engine/backfill.py, then rewrite the eval to cover it end to end",
+  "label": "full"
+ },
+ {
+  "ask": "build a migration path for the schema in engine/migrate.py, then rewrite the eval to cover it end to end",
+  "label": "full"
+ },
+ {
+  "ask": "implement a replay tool for spooled events in store/replay.py, then wire it into the CLI with docs",
+  "label": "full"
+ },
+ {
+  "ask": "build a health check for the MCP server in engine/health.py with a fail-closed default, plus a regression suite",
+  "label": "full"
+ },
+ {
+  "ask": "implement an allowlist for the actuators in store/allowlist.py, then wire it into the CLI with docs",
+  "label": "full"
+ },
+ {
+  "ask": "implement a dashboard page for the weekly stats in store/weekly_page.py, then refactor the callers to use it",
+  "label": "full"
+ },
+ {
+  "ask": "build a health check for the MCP server in store/health.py, then refactor the callers to use it",
+  "label": "full"
+ },
+ {
+  "ask": "design and build an eval harness for the bloom sensor in engine/bloom_eval.py, and then add tests for every edge case",
+  "label": "full"
+ }
+]

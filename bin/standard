@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# ~/ambient/bin/standard — print the user's STANDARD (floor: redline + ceiling: go-bigger) for ANY tool to
+# verify against. The shared substrate for bundling the tool suite: cub's reviewer, keel's gate, quorum,
+# etc. call this by ABSOLUTE PATH (no PATH/venv dependency). Self-activating like brain/x.
+#
+# Usage (from anywhere):  ~/ambient/bin/standard
+set -e
+BRAIN="$(cd "$(dirname "${BASH_SOURCE[0]}")/../brain" && pwd)"
+cd "$BRAIN"
+if ! .venv/bin/python -c "import sqlcipher3" 2>/dev/null; then
+    bash deploy/setup-sqlcipher.sh >/dev/null 2>&1 || true
+fi
+exec .venv/bin/python -m ambient standard "$@"

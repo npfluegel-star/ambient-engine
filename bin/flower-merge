@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""flower-merge — the ONE place a flower's work is allowed to move, and the only thing that writes `merged`.
+
+The lineage doc has long claimed "a merge happens only on promote_gate.admit and is human-gated". Until now that
+was prose: there was no merge code anywhere in the package, and `run_report`'s `merged_to_main` read a key nothing
+ever wrote. This script is the missing organ, and it is deliberately OUTSIDE `brain/ambient/` — the brain stays
+git-free and filesystem-light; every git verb in the whole flower lives here.
+
+What it refuses (fail-closed, in this order — the cheapest structural refusals happen before git is touched at all):
+  * a target branch outside the `flower/` namespace       — main/master are STRUCTURALLY unreachable, not merely
+                                                             discouraged: no name that fails `flower/<seg>[/<seg>]`
+                                                             ever reaches a git command
+  * an unknown item / an item that is not `done`
+  * an item with no `capability`                          — nothing to judge it against
+  * a verdict that is not `execution_grounded`            — the raw session log never corroborated the run
+  * no sealed oracle for that capability                  — nothing to promote against
+  * an oracle whose content no longer hashes to its seal  — it may have been weakened
+  * an oracle authored by the candidate itself            — a self-authored judge is gameable
+  * a transcript that does not corroborate the claim      — re-checked here, not taken from the earlier decision
+  * a missing worktree branch, or a dirty working tree
+  * any exception at all                                  — an unexpected failure is a REFUSAL, never a merge
+
+What it does NOT do: it never contacts a remote and never deploys. It merges into a `flower/` integration branch
+and stops. Getting from there to main is the user's act, deliberately.
+
+Usage:
+    bin/flower-merge <item_id> --repo <path> [--integration-branch flower/integration]
+                     [--db <ambient.sqlite>] [--candidate-author NAME] [--dry-run]
+Exit codes: 0 merged (or already merged) · 2 refused · 3 usage/environment error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+BRAIN = Path(__file__).resolve().parents[1] / "brain"
+if str(BRAIN) not in sys.path:
+    sys.path.insert(0, str(BRAIN))
+
+# ---------------------------------------------------------------------------------------------------------------
+# The structural guarantee. A flower merge may target ONLY a branch inside this namespace. `main`, `master`,
+# `HEAD`, `refs/heads/anything` and every traversal trick fail the prefix or the shape check below, and the check
+# runs BEFORE any git subprocess exists — so there is no code path in this file that can name main as a target.
+INTEGRATION_PREFIX = "flower/"
+DEFAULT_TARGET = "flower/integration"
+_SEGMENT = r"[A-Za-z0-9][A-Za-z0-9._-]*"
+_TARGET_RE = re.compile(rf"^flower/{_SEGMENT}(?:/{_SEGMENT})*$")
+
+
+class Refuse(Exception):
+    """A fail-closed refusal. Carries the human-readable reasons; never a merge."""
+
+    def __init__(self, message: str, reasons: list[str] | None = None):
+        super().__init__(message)
+        self.reasons = reasons or [message]
+
+
+def integration_target(name: str) -> str:
+    """Normalise + hard-validate the merge target. Refuses anything outside `flower/`."""
+    n = (name or "").strip()
+    if not n.startswith(INTEGRATION_PREFIX):
+        raise Refuse(f"refusing target {n!r}: a flower merge may ONLY target a branch under {INTEGRATION_PREFIX!r}. "
+                     "Merging to main/master is a human act and is structurally out of this script's reach.")
+    if not _TARGET_RE.match(n) or ".." in n:
+        raise Refuse(f"refusing target {n!r}: must match {INTEGRATION_PREFIX}<segment>[/<segment>] with no "
+                     "traversal — anything else is not a flower integration branch.")
+    return n
+
+
+# ---------------------------------------------------------------------------------------------------------- git
+
+
+def _git(repo: Path, *args: str, check: bool = True) -> str:
+    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise Refuse(f"git {' '.join(args)} failed: {(r.stderr or r.stdout).strip()}")
+    return (r.stdout or "").strip()
+
+
+def _branch_exists(repo: Path, branch: str) -> bool:
+    return subprocess.run(["git", "-C", str(repo), "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}"],
+                          capture_output=True, text=True).returncode == 0
+
+
+# ------------------------------------------------------------------------------------------------- the decision
+
+
+def _gate(conn, item, repo: Path, candidate_author: str | None) -> dict:
+    """Every non-git precondition. Returns the promote-gate result on success; raises Refuse otherwise."""
+    from ambient.engine import loop as loop_engine, promote_gate
+    from ambient.store import oracle as oracle_store
+
+    if item["status"] != "done":
+        raise Refuse(f"item {item['id']} is {item['status']!r}, not 'done' — only a verified item can merge.")
+
+    verdict = item["verdict"] if isinstance(item["verdict"], dict) else {}
+    capability = (item.get("capability") or "").strip()
+    if not capability:
+        raise Refuse(f"item {item['id']} has no `capability` — there is no sealed oracle to judge it against, so "
+                     "it can never be admitted (set capability at item creation).")
+
+    if verdict.get("execution_grounded") is not True:
+        raise Refuse(f"item {item['id']} is not execution-grounded — its verdict was never corroborated against a "
+                     "raw session log, so its green cascade is self-report only (fail-closed).")
+
+    transcript_path, claimed = verdict.get("transcript_path"), verdict.get("claimed")
+
+    author = (candidate_author or verdict.get("built_by") or "").strip()
+    if not author:
+        raise Refuse(f"item {item['id']} has no known candidate author — provenance separation cannot be checked "
+                     "(fail-closed). Pass --candidate-author.")
+
+    # THE TRUSTED READ. The oracle's current content comes from the sealed ref on disk, sourced by this script —
+    # never from the candidate, which would otherwise hand back the sealed bytes while the real oracle sat gutted.
+    sealed = oracle_store.get(conn, capability)
+    if sealed is None:
+        content = ""        # let the gate speak: it emits the canonical "no ground-truth oracle sealed" refusal
+    else:
+        read = oracle_store.read_ref(sealed, base_dir=str(repo))
+        if not read["ok"]:
+            raise Refuse(f"cannot source the sealed oracle for {capability!r}: {read['error']}")
+        content = read["content"]
+
+    # Re-check the transcript HERE rather than trusting the advance-time decision: the merge is the consequential
+    # act, and the log is cheap to re-read. Deliberately AFTER the sealed row is loaded, so we can ask the sharper
+    # question — not "did something green run?" but "did the SEALED ORACLE run?". A candidate that ran
+    # `pytest tests/test_trivial.py` is green, corroborated, and still has no evidence about this capability.
+    ground = loop_engine.execution_grounded(
+        transcript_path, claimed, oracle_ref=(sealed or {}).get("oracle_ref"))
+    if not ground["grounded"]:
+        raise Refuse(f"item {item['id']}: {ground['reason']}")
+
+    res = promote_gate.admit(conn, capability, author, content, transcript_path, claimed)
+    if not res.get("admit"):
+        raise Refuse("promote gate REFUSED: " + " | ".join(res.get("reasons") or ["(no reason given)"]),
+                     res.get("reasons"))
+    return res
+
+
+def _merge(repo: Path, target: str, source: str) -> dict:
+    """The git half. Runs only after the gate admitted. Returns {target, source, head}."""
+    original = _git(repo, "rev-parse", "--abbrev-ref", "HEAD")
+    if _git(repo, "status", "--porcelain"):
+        raise Refuse(f"working tree at {repo} is dirty — refusing to merge into an unclean repo.")
+    if not _branch_exists(repo, source):
+        raise Refuse(f"branch {source!r} does not exist in {repo} — nothing to merge.")
+
+    if _branch_exists(repo, target):
+        _git(repo, "checkout", "-q", target)
+    else:
+        _git(repo, "checkout", "-q", "-b", target)
+    # paranoia: never merge into whatever HEAD happens to be — confirm we are standing on the validated target.
+    on = _git(repo, "rev-parse", "--abbrev-ref", "HEAD")
+    if on != target:
+        _git(repo, "checkout", "-q", original, check=False)
+        raise Refuse(f"expected to be on {target!r} but HEAD is {on!r} — aborting rather than merging blind.")
+
+    r = subprocess.run(["git", "-C", str(repo), "merge", "--no-ff", "--no-edit", source],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        subprocess.run(["git", "-C", str(repo), "merge", "--abort"], capture_output=True, text=True)
+        _git(repo, "checkout", "-q", original, check=False)
+        raise Refuse(f"merge of {source!r} into {target!r} failed (conflict?): {(r.stderr or r.stdout).strip()}")
+
+    head = _git(repo, "rev-parse", "HEAD")
+    _git(repo, "checkout", "-q", original, check=False)
+    return {"target": target, "source": source, "head": head}
+
+
+# ---------------------------------------------------------------------------------------------------------- cli
+
+
+def _connect(db: str | None):
+    from ambient.config import Paths
+    from ambient.store import db as db_store
+
+    if db:
+        return db_store.connect(Paths(Path(db).expanduser().resolve().parent))
+    return db_store.connect()
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="flower-merge", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("item_id", type=int, help="the work-item to merge")
+    ap.add_argument("--repo", required=True, help="the git repo holding the candidate branch + the sealed oracle")
+    ap.add_argument("--integration-branch", default=DEFAULT_TARGET,
+                    help=f"merge target — must be under {INTEGRATION_PREFIX!r} (default {DEFAULT_TARGET})")
+    ap.add_argument("--db", default=None, help="ambient.sqlite to read (default: the configured data dir)")
+    ap.add_argument("--candidate-author", default=None,
+                    help="who produced the candidate (defaults to the verdict's built_by)")
+    ap.add_argument("--dry-run", action="store_true", help="run every check, then stop before touching git")
+    args = ap.parse_args(argv)
+
+    conn = None
+    try:
+        # 1. structural target check FIRST — before the db, before git, before anything.
+        target = integration_target(args.integration_branch)
+
+        repo = Path(args.repo).expanduser().resolve()
+        if not (repo / ".git").exists():
+            print(json.dumps({"merged": False, "error": f"{repo} is not a git repository"}))
+            return 3
+
+        from ambient.store import run as run_store
+
+        conn = _connect(args.db)
+        item = run_store.get(conn, args.item_id)
+        if item is None:
+            raise Refuse(f"no work-item {args.item_id}")
+
+        verdict = item["verdict"] if isinstance(item["verdict"], dict) else {}
+        if verdict.get("merged"):
+            print(json.dumps({"merged": True, "already_merged": True, "item_id": item["id"],
+                              "target": verdict.get("merged_into", target)}, indent=2))
+            return 0
+
+        gate = _gate(conn, item, repo, args.candidate_author)
+        source = (item.get("worktree_branch") or "").strip()
+        if not source:
+            raise Refuse(f"item {item['id']} has no worktree_branch — there is no branch to merge.")
+
+        if args.dry_run:
+            print(json.dumps({"merged": False, "dry_run": True, "would_merge": source, "target": target,
+                              "admit": True, "reasons": gate.get("reasons")}, indent=2))
+            return 0
+
+        merged = _merge(repo, target, source)
+        run_store.set_status(conn, item["id"], "done",
+                             verdict={**verdict, "merged": True, "merged_into": target,
+                                      "merge_commit": merged["head"], "admit": gate.get("reasons")})
+        print(json.dumps({"merged": True, "item_id": item["id"], "capability": item.get("capability"),
+                          **merged,
+                          "note": "merged to the flower integration branch only — main is untouched and stays a "
+                                  "human act"}, indent=2))
+        return 0
+
+    except Refuse as e:
+        print(json.dumps({"merged": False, "refused": True, "error": str(e), "reasons": e.reasons}, indent=2))
+        return 2
+    except Exception as e:  # noqa: BLE001 — an unexpected failure is a REFUSAL, never a silent merge
+        print(json.dumps({"merged": False, "refused": True,
+                          "error": f"unexpected failure → fail-closed refusal: {e!r}"}, indent=2))
+        return 2
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

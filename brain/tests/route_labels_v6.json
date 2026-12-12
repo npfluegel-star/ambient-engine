@@ -1,0 +1,81 @@
+{
+  "_README": [
+    "SYNTHETIC public fixture: every prompt below was generated from templates for the open-source release (the original set held real prompts and was removed). Labels are a hand-written reading of each template's intent, not classifier output. Scores on this file say nothing about real-world accuracy; the private measurements are described in prose in METRIC-PROVENANCE.md.",
+    "",
+    "V6 stand-in."
+  ],
+  "cases": [
+    {
+      "prompt": "fix the small typo in the header of the the event tailer section",
+      "route": "plain"
+    },
+    {
+      "prompt": "fix the small typo in the header of the the remote server section",
+      "route": "plain"
+    },
+    {
+      "prompt": "implement a budget guard for flower runs in engine/budget_guard.py, and then add tests for every edge case",
+      "route": "heavy"
+    },
+    {
+      "prompt": "build an allowlist for the actuators in engine/allowlist.py, then rewrite the eval to cover it end to end",
+      "route": "heavy"
+    },
+    {
+      "prompt": "where is the config file loaded from?",
+      "route": "none"
+    },
+    {
+      "prompt": "fix the timeout for weekly digests, it should be thirty seconds",
+      "route": "plain"
+    },
+    {
+      "prompt": "change the default log level for owed replies over to info",
+      "route": "plain"
+    },
+    {
+      "prompt": "change the default log level for the budget over to info",
+      "route": "plain"
+    },
+    {
+      "prompt": "design and build a caching layer for the fetch client in engine/cache.py, then rewrite the eval to cover it end to end",
+      "route": "heavy"
+    },
+    {
+      "prompt": "how many tests are there now?",
+      "route": "none"
+    },
+    {
+      "prompt": "neat",
+      "route": "none"
+    },
+    {
+      "prompt": "build a health check for the MCP server in engine/health.py, and then add tests for every edge case",
+      "route": "heavy"
+    },
+    {
+      "prompt": "what does the retry flag do?",
+      "route": "none"
+    },
+    {
+      "prompt": "what is in the inbox right now?",
+      "route": "none"
+    },
+    {
+      "prompt": "lol yes",
+      "route": "none"
+    },
+    {
+      "prompt": "can you summarize the last session?",
+      "route": "none"
+    },
+    {
+      "prompt": "make the error message about people tracking a bit more specific",
+      "route": "plain"
+    },
+    {
+      "prompt": "who wrote this module originally?",
+      "route": "none"
+    }
+  ]
+}

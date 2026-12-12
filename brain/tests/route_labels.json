@@ -1,0 +1,161 @@
+{
+  "_README": [
+    "SYNTHETIC public fixture: every prompt below was generated from templates for the open-source release (the original set held real prompts and was removed). Labels are a hand-written reading of each template's intent, not classifier output. Scores on this file say nothing about real-world accuracy; the private measurements are described in prose in METRIC-PROVENANCE.md.",
+    "",
+    "Tuning-set stand-in. Score it: cd brain && uv run python scripts/eval_router.py"
+  ],
+  "cases": [
+    {
+      "prompt": "what port is the dashboard on?",
+      "route": "none"
+    },
+    {
+      "prompt": "nice, that worked",
+      "route": "none"
+    },
+    {
+      "prompt": "build a backfill job for old episodes in engine/backfill.py, and then add tests for every edge case",
+      "route": "heavy"
+    },
+    {
+      "prompt": "thanks, that looks good",
+      "route": "none"
+    },
+    {
+      "prompt": "fix the timeout for redaction, it should be thirty seconds",
+      "route": "plain"
+    },
+    {
+      "prompt": "makes sense, thanks",
+      "route": "none"
+    },
+    {
+      "prompt": "rewrite the store layer end to end and migrate every caller",
+      "route": "heavy"
+    },
+    {
+      "prompt": "redesign the autonomy ladder and rebuild the promotion gate around it",
+      "route": "heavy"
+    },
+    {
+      "prompt": "make the error message about the database a bit more specific",
+      "route": "plain"
+    },
+    {
+      "prompt": "build a dashboard page for the weekly stats in store/weekly_page.py, then wire it into the CLI with docs",
+      "route": "heavy"
+    },
+    {
+      "prompt": "what version of python is this?",
+      "route": "none"
+    },
+    {
+      "prompt": "which model is the router using?",
+      "route": "none"
+    },
+    {
+      "prompt": "ok push everything up to main now",
+      "route": "plain"
+    },
+    {
+      "prompt": "awesome",
+      "route": "none"
+    },
+    {
+      "prompt": "fix the small typo in the header of the the config loader section",
+      "route": "plain"
+    },
+    {
+      "prompt": "hmm interesting",
+      "route": "none"
+    },
+    {
+      "prompt": "rename that confusing helper for the event tailer to something clearer",
+      "route": "plain"
+    },
+    {
+      "prompt": "change the default log level for retention over to info",
+      "route": "plain"
+    },
+    {
+      "prompt": "design and build a dashboard page for the weekly stats in store/weekly_page.py, then wire it into the CLI with docs",
+      "route": "heavy"
+    },
+    {
+      "prompt": "install the dev dependencies and run the suite once",
+      "route": "plain"
+    },
+    {
+      "prompt": "how are the petals merged?",
+      "route": "none"
+    },
+    {
+      "prompt": "overhaul the entire routing layer and rebuild the classifier from scratch",
+      "route": "heavy"
+    },
+    {
+      "prompt": "fix the flaky assertion in the people test",
+      "route": "plain"
+    },
+    {
+      "prompt": "build a retry queue for failed dispatches in engine/dispatch.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "build a replay tool for spooled events in engine/replay.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "change the default log level for the build over to info",
+      "route": "plain"
+    },
+    {
+      "prompt": "restart the brain service so it picks up the config",
+      "route": "plain"
+    },
+    {
+      "prompt": "great thanks",
+      "route": "none"
+    },
+    {
+      "prompt": "make the error message about the build a bit more specific",
+      "route": "plain"
+    },
+    {
+      "prompt": "refactor the whole ingest pipeline into stages and rewrite its tests",
+      "route": "heavy"
+    },
+    {
+      "prompt": "that's fine",
+      "route": "none"
+    },
+    {
+      "prompt": "does the hook run on every prompt?",
+      "route": "none"
+    },
+    {
+      "prompt": "update the stale comment that explains the budget",
+      "route": "plain"
+    },
+    {
+      "prompt": "add a line about the new flag to the changelog",
+      "route": "plain"
+    },
+    {
+      "prompt": "fix the timeout for the setup notes, it should be thirty seconds",
+      "route": "plain"
+    },
+    {
+      "prompt": "revert the last commit, it broke the build",
+      "route": "plain"
+    },
+    {
+      "prompt": "split the MCP server into modules and add coverage for each tool",
+      "route": "heavy"
+    },
+    {
+      "prompt": "rename that confusing helper for the config loader to something clearer",
+      "route": "plain"
+    }
+  ]
+}

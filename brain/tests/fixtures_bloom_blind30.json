@@ -1,0 +1,212 @@
+[
+ {
+  "n": 1,
+  "ask": "ok",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "none"
+ },
+ {
+  "n": 2,
+  "ask": "its open now",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "none"
+ },
+ {
+  "n": 3,
+  "ask": "thanks that worked",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "none"
+ },
+ {
+  "n": 4,
+  "ask": "what does this flag do?",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "none"
+ },
+ {
+  "n": 5,
+  "ask": "is the server up?",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "none"
+ },
+ {
+  "n": 6,
+  "ask": "write a quick comment explaining the status output",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 7,
+  "ask": "fix the small off-by-one bug inside the budget",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 8,
+  "ask": "fix the small off-by-one bug inside retention",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 9,
+  "ask": "write a quick comment explaining the setup notes",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 10,
+  "ask": "add a short docstring to the main function in redaction",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 11,
+  "ask": "fix the small off-by-one bug inside weekly digests",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 12,
+  "ask": "write a quick comment explaining the database",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 13,
+  "ask": "fix the small off-by-one bug inside the build",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 14,
+  "ask": "fix the typo in the header of the event tailer",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 15,
+  "ask": "add a short docstring to the main function in the event tailer",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 16,
+  "ask": "write a quick comment explaining weekly digests",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "bud"
+ },
+ {
+  "n": 17,
+  "ask": "implement a retry queue for failed dispatches in engine/dispatch.py, and then add tests for every edge case",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 18,
+  "ask": "design and build a migration path for the schema in engine/migrate.py with a fail-closed default, plus a regression suite",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 19,
+  "ask": "design and build a retry queue for failed dispatches in engine/dispatch.py, and then add tests for every edge case",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 20,
+  "ask": "implement an eval harness for the bloom sensor in engine/bloom_eval.py, then rewrite the eval to cover it end to end",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 21,
+  "ask": "build an eval harness for the bloom sensor in engine/bloom_eval.py, then rewrite the eval to cover it end to end",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 22,
+  "ask": "design and build an eval harness for the bloom sensor in engine/bloom_eval.py with a fail-closed default, plus a regression suite",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 23,
+  "ask": "implement a budget guard for flower runs in engine/budget_guard.py, then rewrite the eval to cover it end to end",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 24,
+  "ask": "implement a retry queue for failed dispatches in engine/dispatch.py, then rewrite the eval to cover it end to end",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 25,
+  "ask": "implement an allowlist for the actuators in engine/allowlist.py with a fail-closed default, plus a regression suite",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 26,
+  "ask": "implement a retry queue for failed dispatches in engine/dispatch.py with a fail-closed default, plus a regression suite",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 27,
+  "ask": "implement a budget guard for flower runs in engine/budget_guard.py with a fail-closed default, plus a regression suite",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 28,
+  "ask": "design and build an eval harness for the bloom sensor in store/bloom_eval.py, then wire it into the CLI with docs",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 29,
+  "ask": "build a health check for the MCP server in engine/health.py, then rewrite the eval to cover it end to end",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ },
+ {
+  "n": 30,
+  "ask": "build a budget guard for flower runs in engine/budget_guard.py with a fail-closed default, plus a regression suite",
+  "situation": "Synthetic: the assistant just finished the previous step.",
+  "prior_action": "Synthetic prior assistant turn (placeholder).",
+  "label": "full"
+ }
+]

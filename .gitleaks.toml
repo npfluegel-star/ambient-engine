@@ -1,0 +1,11 @@
+# The redaction test suites deliberately contain FAKE secrets (dummy tokens, a truncated
+# fake RSA header, a sample JWT) to prove the redactor strips them. Nothing here is live.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "fake secrets used as redactor test fixtures"
+paths = [
+  '''brain/tests/test_engine_redact\.py''',
+  '''brain/tests/test_redact_hardened\.py''',
+]

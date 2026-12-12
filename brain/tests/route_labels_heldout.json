@@ -1,0 +1,89 @@
+{
+  "_README": [
+    "SYNTHETIC public fixture: every prompt below was generated from templates for the open-source release (the original set held real prompts and was removed). Labels are a hand-written reading of each template's intent, not classifier output. Scores on this file say nothing about real-world accuracy; the private measurements are described in prose in METRIC-PROVENANCE.md.",
+    "",
+    "Held-out stand-in."
+  ],
+  "cases": [
+    {
+      "prompt": "sounds good to me",
+      "route": "none"
+    },
+    {
+      "prompt": "how much did that cost?",
+      "route": "none"
+    },
+    {
+      "prompt": "which tests are slow?",
+      "route": "none"
+    },
+    {
+      "prompt": "update the stale comment that explains the setup notes",
+      "route": "plain"
+    },
+    {
+      "prompt": "what does the stabilizer do?",
+      "route": "none"
+    },
+    {
+      "prompt": "implement a replay tool for spooled events in engine/replay.py, then rewrite the eval to cover it end to end",
+      "route": "heavy"
+    },
+    {
+      "prompt": "rename that confusing helper for weekly digests to something clearer",
+      "route": "plain"
+    },
+    {
+      "prompt": "did the build finish?",
+      "route": "none"
+    },
+    {
+      "prompt": "update the stale comment that explains redaction",
+      "route": "plain"
+    },
+    {
+      "prompt": "can you explain what the cap does?",
+      "route": "none"
+    },
+    {
+      "prompt": "fix the small typo in the header of the the budget section",
+      "route": "plain"
+    },
+    {
+      "prompt": "build a diff viewer for petals in engine/petal_diff.py, then rewrite the eval to cover it end to end",
+      "route": "heavy"
+    },
+    {
+      "prompt": "ok cool",
+      "route": "none"
+    },
+    {
+      "prompt": "make the error message about the setup notes a bit more specific",
+      "route": "plain"
+    },
+    {
+      "prompt": "update the stale comment that explains calendar triggers",
+      "route": "plain"
+    },
+    {
+      "prompt": "remind me what the ladder rungs are",
+      "route": "none"
+    },
+    {
+      "prompt": "update the stale comment that explains retention",
+      "route": "plain"
+    },
+    {
+      "prompt": "implement a migration path for the schema in engine/migrate.py, and then add tests for every edge case",
+      "route": "heavy"
+    },
+    {
+      "prompt": "design and build a dashboard page for the weekly stats in engine/weekly_page.py with a fail-closed default, plus a regression suite",
+      "route": "heavy"
+    },
+    {
+      "prompt": "make the error message about the remote server a bit more specific",
+      "route": "plain"
+    }
+  ]
+}
