@@ -1,5 +1,11 @@
 # Ambient
 
+**In plain terms.** Ambient remembers what you've been working on (which projects, which threads you dropped, what's on your calendar) and hands that context to your AI assistant, so you don't start every conversation from zero. Everything stays on your own Mac.
+
+On top of it sits a set of guardrails for letting AI agents work unattended. Agents earn more autonomy only as their measured track record supports it. Anything that can't be undone (sending, deleting, deploying) always needs a human yes. And **the Flower** sizes each request and spins up the right team for it: a single builder with a critic for small jobs, and a full team with scouts exploring alternatives for big ones.
+
+---
+
 A local-first **personal context engine** for macOS, and the autonomous-agent orchestration layer that grew on
 top of it.
 
